@@ -72,6 +72,7 @@ button:hover,.next:hover{transform:translateY(-2px)}
 .qr-grid{display:grid;grid-template-columns:repeat(2,1fr);width:min(240px,70vw);margin:12px auto;background:#fff;padding:8px;border-radius:14px;overflow:hidden}
 .qr-tile{display:block;width:100%;height:auto;cursor:pointer;border:2px solid transparent}
 .qr-tile.sel{border-color:var(--accent)}
+.mem-show{font-size:clamp(2rem,10vw,4rem);font-weight:800;letter-spacing:.25em;text-align:center;padding:18px 8px;color:var(--accent2)}
 @media(max-width:520px){.choice-grid{grid-template-columns:1fr}}
 
 </style>
@@ -102,9 +103,10 @@ button:hover,.next:hover{transform:translateY(-2px)}
 </main>
 <script>
 (function(){
-  var TASKS = [{"type": "text", "q": "Сколько будет 22 × 18 + 23 − 19?", "hint": "Сначала умножение, потом сложение и вычитание.", "answers": ["400"]}, {"type": "choice", "q": "Что больше: 9 × 12 + 22 или 15 × 10 − 9?", "hint": "Посчитай оба выражения.", "options": [{"text": "130", "ok": false}, {"text": "141", "ok": true}, {"text": "Равны", "ok": false}]}, {"type": "qr", "q": "Собери QR-код: поменяй местами части, пока он не сложится.", "hint": "Части идут по порядку: верх-лево, верх-право, низ-лево, низ-право.", "parts": ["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"]}];
+  var TASKS = [{"type": "text", "q": "Расшифруй слово (А=1, Б=2, ... Я=33): 18-3-6-24-1", "hint": "Считай буквы по алфавиту. Первая буква: С", "answers": ["свеча"]}, {"type": "choice", "q": "Какое число должно быть следующим: 10, 13, 16, 19, ...?", "hint": "Найди разницу между соседними числами.", "options": [{"text": "24", "ok": false}, {"text": "21", "ok": false}, {"text": "23", "ok": false}, {"text": "22", "ok": true}]}, {"type": "memory", "q": "Запомни код и введи его.", "hint": "Первая цифра: 5", "value": "5732", "answers": ["5732"]}, {"type": "sequence", "q": "Нажми на числа по порядку — от меньшего к большему.", "hint": "Сначала найди самое маленькое число.", "numbers": [81, 84, 27, 29, 45, 52]}, {"type": "qr", "q": "Собери QR-код: поменяй местами части, пока он не сложится.", "hint": "Части идут по порядку: верх-лево, верх-право, низ-лево, низ-право.", "parts": ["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"]}];
   var current = Math.floor(Math.random() * TASKS.length);
   var wrong = 0;
+  var memReady = false;
   var form = document.getElementById('quiz');
   var box = document.getElementById('taskBox');
   var error = document.getElementById('error');
@@ -141,9 +143,21 @@ button:hover,.next:hover{transform:translateY(-2px)}
     hint.hidden = true;
     error.textContent = '';
     box.innerHTML = '';
+    memReady = false;
     checkBtn.style.display = 'inline-flex';
     if (t.type === 'text') {
       box.innerHTML = '<label for="answer">Твой ответ</label><input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши ответ..." required>';
+    } else if (t.type === 'memory') {
+      box.innerHTML = '<label>Запомни код</label><div class="mem-show" id="memShow"></div><input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Введи код..." style="display:none">';
+      var mshow = document.getElementById('memShow');
+      mshow.textContent = t.value;
+      setTimeout(function() {
+        if (TASKS[current] !== t) return;
+        mshow.textContent = '';
+        var mi = document.getElementById('answer');
+        if (mi) { mi.style.display = 'block'; mi.focus(); }
+        memReady = true;
+      }, 2200);
     } else if (t.type === 'choice') {
       box.innerHTML = '<label>Выбери вариант ответа</label>' + optionButtons(t);
       checkBtn.style.display = 'none';
@@ -160,6 +174,15 @@ button:hover,.next:hover{transform:translateY(-2px)}
       for(var n=0;n<letters.length;n++){(function(ch){var b=document.createElement('button');b.type='button';b.className='letter-btn';b.textContent=ch;b.addEventListener('click',function(){if(b.disabled)return;b.disabled=true;chosen.push(ch);draw();});lb.appendChild(b);})(letters[n]);}
       draw();
       checkBtn.addEventListener('click', function(e){e.preventDefault();if(chosen.length!==letters.length){error.textContent='Собери все буквы.';return;}if(t.answers.indexOf(norm(chosen.join('')))!==-1)win();else fail('Пока не то.');}, {once:true});
+    } else if (t.type === 'sequence') {
+      box.innerHTML = '<label>Нажми на числа по порядку</label><div class="choice-grid" id="seqGrid"></div>';
+      checkBtn.style.display = 'none';
+      var sorted = t.numbers.slice().sort(function(a,b){return a-b;});
+      var shown = t.numbers.slice();
+      for(var u=shown.length-1;u>0;u--){var v=Math.floor(Math.random()*(u+1));var w=shown[u];shown[u]=shown[v];shown[v]=w;}
+      var clickedCount=0;
+      var gridSeq=document.getElementById('seqGrid');
+      for(var z=0;z<shown.length;z++){(function(val){var btn=document.createElement('button');btn.type='button';btn.className='choice-btn';btn.textContent=val;btn.addEventListener('click',function(){if(btn.disabled)return;if(val===sorted[clickedCount]){clickedCount++;btn.disabled=true;if(clickedCount===sorted.length)win();}else{fail('Порядок неверный.');}});gridSeq.appendChild(btn);})(shown[z]);}
     } else if (t.type === 'qr') {
       box.innerHTML = '<label>Собери QR-код</label><div class="qr-grid" id="qrGrid"></div>';
       checkBtn.style.display = 'none';
@@ -174,7 +197,8 @@ button:hover,.next:hover{transform:translateY(-2px)}
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var t = TASKS[current];
-    if (t.type !== 'text') return;
+    if (t.type !== 'text' && t.type !== 'memory') return;
+    if (t.type === 'memory' && !memReady) { error.textContent = 'Подожди, код ещё виден.'; return; }
     var input = document.getElementById('answer');
     var val = norm(input ? input.value : '');
     if(!val){error.textContent='Напиши ответ.';return;}
