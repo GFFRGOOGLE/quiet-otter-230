@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Месяцы</title>
+<title>Этап 9</title>
 <meta name="theme-color" content="#ffb777">
 <style>
 :root{--bg1:#1d140d;--bg2:#3b2b1e;--accent:#ffb777;--accent2:#f7df9a;--card:rgba(255,247,235,.08);--text:#fff8f2;--muted:#dccbd8}
@@ -60,54 +60,127 @@ button:hover,.next:hover{transform:translateY(-2px)}
 .small{margin:12px 0 0;color:var(--muted);font-size:.8rem;line-height:1.5}
 .footer{margin-top:26px;color:var(--muted);font-size:.78rem;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+.choice-btn{width:100%;justify-content:center;min-height:56px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.choice-btn:hover{border-color:var(--accent)}
+.order-slots{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:10px;border:1px dashed rgba(255,255,255,.25);border-radius:16px;background:rgba(0,0,0,.16)}
+.order-slot{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.22);font-weight:800;font-size:1.2rem}
+.order-slot.filled{background:var(--accent);color:#1a1018}
+.letter-btn{width:46px;height:46px;padding:0;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--text);font-weight:800;font-size:1.15rem}
+.letter-btn:disabled{opacity:.25}
+.qr-grid{display:grid;grid-template-columns:repeat(2,1fr);width:min(240px,70vw);margin:12px auto;background:#fff;padding:8px;border-radius:14px;overflow:hidden}
+.qr-tile{display:block;width:100%;height:auto;cursor:pointer;border:2px solid transparent}
+.qr-tile.sel{border-color:var(--accent)}
+@media(max-width:520px){.choice-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body class="p-waves">
 <div class="pattern"></div><div class="orb one"></div><div class="orb two"></div>
 <main class="page">
-  <div class="topbar"><div class="brand"><span class="sigil">20</span><b>Квест для Нади</b></div><div class="steps" aria-label="Этап 9 из 13"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+  <div class="topbar"><div class="brand"><span class="sigil">20</span><b>Тихий берег</b></div><div class="steps" aria-label="Этап 9 из 13"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
   <section class="card">
     <div class="kicker">Этап 9 из 13</div>
-    <h1>Месяцы</h1>
-    <p class="question">В каком месяце есть 28 дней?</p>
+    <h1>Этап 9</h1>
+    <p class="question">Этап 9</p>
     <form id="quiz" novalidate>
-      <label for="answer">Твой ответ</label>
-      <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши ответ..." required>
-      <div class="actions"><button class="primary" type="submit">Проверить</button><button class="ghost" id="hintBtn" type="button">Подсказка</button></div>
-      <p class="hint" id="hint" hidden>Подумай обо всех месяцах.</p>
+      <div id="taskBox"></div>
+      <div class="actions"><button class="primary" id="checkBtn" type="submit">Проверить</button><button class="ghost" id="hintBtn" type="button">Подсказка</button></div>
+      <p class="hint" id="hint" hidden></p>
       <p class="error" id="error" aria-live="polite"></p>
     </form>
     <div class="success" id="success" hidden>
       <div class="success-mark">Верно!</div>
-      <p class="clue">Ещё один ключ у тебя.</p>
+      <p class="clue">Верно! Следующая часть уже ждёт.</p>
       <div class="qr-wrap"><img src="qr.png" alt="QR-код следующего этапа"><p>Можно отсканировать QR с другого устройства или открыть ссылку ниже</p></div>
       <div><a class="next" href="https://clck.ru/3XtUCy">Этап 10</a></div>
-      <p class="small">Ответ засчитан. Следующая загадка уже ждёт.</p>
+      <p class="small">Ответ засчитан. Следующая часть уже ждёт.</p>
     </div>
   </section>
-  <div class="footer">Квест для Нади · этап 9 из 13</div>
+  <div class="footer">Тихий берег · этап 9 из 13</div>
 </main>
 <script>
 (function(){
-  var accepted = ["вовсех", "все", "вкаждом", "влюбом", "12", "двенадцать"];
+  var TASKS = [{"type": "text", "q": "Сколько будет 22 × 18 + 23 − 19?", "hint": "Сначала умножение, потом сложение и вычитание.", "answers": ["400"]}, {"type": "choice", "q": "Что больше: 9 × 12 + 22 или 15 × 10 − 9?", "hint": "Посчитай оба выражения.", "options": [{"text": "130", "ok": false}, {"text": "141", "ok": true}, {"text": "Равны", "ok": false}]}, {"type": "qr", "q": "Собери QR-код: поменяй местами части, пока он не сложится.", "hint": "Части идут по порядку: верх-лево, верх-право, низ-лево, низ-право.", "parts": ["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"]}];
+  var current = Math.floor(Math.random() * TASKS.length);
+  var wrong = 0;
   var form = document.getElementById('quiz');
-  var input = document.getElementById('answer');
+  var box = document.getElementById('taskBox');
   var error = document.getElementById('error');
   var hint = document.getElementById('hint');
+  var hintBtn = document.getElementById('hintBtn');
+  var checkBtn = document.getElementById('checkBtn');
   var success = document.getElementById('success');
-  function norm(v){ return v.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,''); }
+  function norm(v){ return String(v).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,''); }
+  function win(){ error.textContent=''; form.hidden=true; success.hidden=false; success.scrollIntoView({behavior:'smooth',block:'center'}); }
+  function fail(msg){
+    wrong++;
+    if (wrong >= 3) {
+      wrong = 0;
+      var next = current;
+      while (next === current && TASKS.length > 1) next = Math.floor(Math.random() * TASKS.length);
+      current = next;
+      render();
+      error.textContent = 'Задание изменилось. Попробуй новое.';
+    } else {
+      error.textContent = msg + ' Осталось попыток: ' + (3 - wrong) + '.';
+    }
+  }
+  function optionButtons(t){
+    var html = '<div class="choice-grid">';
+    for (var i=0;i<t.options.length;i++) {
+      html += '<button class="choice-btn" type="button" data-ok="' + (t.options[i].ok ? '1' : '0') + '">' + t.options[i].text + '</button>';
+    }
+    return html + '</div>';
+  }
+  function render(){
+    var t = TASKS[current];
+    document.querySelector('.question').textContent = t.q;
+    hint.textContent = t.hint || '';
+    hint.hidden = true;
+    error.textContent = '';
+    box.innerHTML = '';
+    checkBtn.style.display = 'inline-flex';
+    if (t.type === 'text') {
+      box.innerHTML = '<label for="answer">Твой ответ</label><input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши ответ..." required>';
+    } else if (t.type === 'choice') {
+      box.innerHTML = '<label>Выбери вариант ответа</label>' + optionButtons(t);
+      checkBtn.style.display = 'none';
+      var bs = box.querySelectorAll('.choice-btn');
+      for (var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){
+        if (this.dataset.ok === '1') win(); else fail('Пока не то.');
+      });
+    } else if (t.type === 'order') {
+      box.innerHTML = '<label>Нажми на буквы по порядку</label><div class="order-slots" id="orderSlots"></div><div class="actions" id="letterButtons"></div>';
+      var chosen=[]; var letters=t.word.split('');
+      for(var j=letters.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var tmp=letters[j];letters[j]=letters[k];letters[k]=tmp;}
+      var slots=document.getElementById('orderSlots'); var lb=document.getElementById('letterButtons');
+      function draw(){var h='';for(var q=0;q<t.word.length;q++){var ch=chosen[q]||'';h+='<span class="order-slot '+(ch?'filled':'')+'">'+ch+'</span>';}slots.innerHTML=h;}
+      for(var n=0;n<letters.length;n++){(function(ch){var b=document.createElement('button');b.type='button';b.className='letter-btn';b.textContent=ch;b.addEventListener('click',function(){if(b.disabled)return;b.disabled=true;chosen.push(ch);draw();});lb.appendChild(b);})(letters[n]);}
+      draw();
+      checkBtn.addEventListener('click', function(e){e.preventDefault();if(chosen.length!==letters.length){error.textContent='Собери все буквы.';return;}if(t.answers.indexOf(norm(chosen.join('')))!==-1)win();else fail('Пока не то.');}, {once:true});
+    } else if (t.type === 'qr') {
+      box.innerHTML = '<label>Собери QR-код</label><div class="qr-grid" id="qrGrid"></div>';
+      checkBtn.style.display = 'none';
+      var order=[0,1,2,3];
+      for(var s=order.length-1;s>0;s--){var r=Math.floor(Math.random()*(s+1));var tt=order[s];order[s]=order[r];order[r]=tt;}
+      var grid=document.getElementById('qrGrid'); var sel=-1;
+      function paint(){grid.innerHTML='';for(var p=0;p<4;p++){var im=document.createElement('img');im.className='qr-tile'+(sel===p?' sel':'');im.src='data:image/png;base64,'+t.parts[order[p]];im.dataset.p=p;im.addEventListener('click',function(){var p2=parseInt(this.dataset.p,10);if(sel<0){sel=p2;paint();}else if(sel===p2){sel=-1;paint();}else{var tmp=order[sel];order[sel]=order[p2];order[p2]=tmp;sel=-1;paint();if(order.join('')==='0123')win();}});grid.appendChild(im);}}
+      paint();
+    }
+  }
+  hintBtn.addEventListener('click', function(){ hint.hidden = !hint.hidden; });
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var val = norm(input.value);
-    if (!val) { error.textContent = 'Напиши ответ.'; return; }
-    if (accepted.indexOf(val) !== -1) {
-      error.textContent = '';
-      form.hidden = true;
-      success.hidden = false;
-      success.scrollIntoView({behavior:'smooth', block:'center'});
-    } else { error.textContent = 'Пока не то. Попробуй ещё раз или нажми «Подсказка».'; }
+    var t = TASKS[current];
+    if (t.type !== 'text') return;
+    var input = document.getElementById('answer');
+    var val = norm(input ? input.value : '');
+    if(!val){error.textContent='Напиши ответ.';return;}
+    if(t.answers.indexOf(val)!==-1)win();else fail('Пока не то.');
   });
-  document.getElementById('hintBtn').addEventListener('click', function(){ hint.hidden = !hint.hidden; });
+  render();
 })();
 </script>
 </body>
